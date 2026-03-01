@@ -6,13 +6,13 @@ interface VNode {
 
 class DOM implements DOM {
   constructor() {}
-  createElement(el: string) {
+  private createElement(el: string) {
     return document.createElement(el);
   }
-  setText(el: Element, text: string | null) {
+  private setText(el: Element, text: string | null) {
     return (el.textContent = text);
   }
-  render(ele: VNode) {
+  protected render(ele: VNode) {
     const el = this.createElement(ele.tag);
 
     this.setText(el, ele.text ?? null);
@@ -27,7 +27,7 @@ class DOM implements DOM {
 }
 
 class VueCls extends DOM {
-  root: HTMLElement;
+  private root: HTMLElement;
   constructor(root: HTMLElement | string) {
     super();
     this.root =
